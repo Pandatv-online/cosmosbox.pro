@@ -113,8 +113,16 @@
     box.appendChild(p); box.appendChild(d); document.body.appendChild(box);
     if (focus) d.firstChild.focus();
   }
+  // На узком экране окно ждёт, пока кнопки записи не поднимутся выше него.
+  function offer() {
+    var acts = document.querySelector('.acts');
+    function free() { return !acts || window.innerWidth > 1279 || acts.getBoundingClientRect().bottom < window.innerHeight - 190; }
+    function check() { if (!free()) return; window.removeEventListener('scroll', check); window.removeEventListener('resize', check); if (read() === null) ask(false); }
+    window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
+    check();
+  }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && opener) close(); });
   all('[data-cookies]').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { opener = b; ask(true); }); });
   var choice = read();
-  if (choice === 'granted') load(); else if (choice !== 'denied') ask(false);
+  if (choice === 'granted') load(); else if (choice !== 'denied') offer();
 })();

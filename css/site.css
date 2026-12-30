@@ -75,18 +75,26 @@ h1.t{top:88px;font-size:150px;line-height:.8;letter-spacing:-.01em}
 .round p{color:var(--soft);max-width:32em}
 
 /* Цены */
-.prices{background:var(--red);color:#fff}
 .prices h2{margin-bottom:36px}
-.price{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,2.3fr) 220px 150px;gap:36px;align-items:center;padding-block:28px;border-top:3px solid #fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.price{position:relative;display:flex;flex-direction:column;padding:36px 32px 32px;background:var(--hall);border-top:6px solid var(--red)}
+.price:nth-child(even){background:var(--red);border-color:var(--ink);color:#fff}
+.price .ico{display:block;width:64px;height:64px;margin-bottom:22px;color:var(--hot)}
+.price:nth-child(even) .ico{color:#fff}
 .price h3{font-size:clamp(40px,3.8vw,54px);line-height:.92}
-.price .hit{display:inline-block;background:#fff;color:var(--deep-red);font-weight:700;font-size:15px;line-height:1;padding:5px 9px 6px;margin-top:8px}
-.price p{font-weight:500;max-width:34em}
+.price .hit{position:absolute;top:36px;right:32px;background:#fff;color:var(--deep-red);font-weight:700;font-size:16px;line-height:1;padding:6px 10px 7px}
+.price .txt{margin-top:16px}
+.price .txt p{color:var(--soft);font-weight:500}
 .price li{position:relative;padding-left:20px;font-weight:500}
-.price li::before{content:'';position:absolute;left:0;top:.62em;width:9px;height:4px;background:#fff}
-.price ul{margin-top:10px}
-.sum{text-align:right}
+.price li::before{content:'';position:absolute;left:0;top:.62em;width:9px;height:4px;background:var(--hot)}
+.price:nth-child(even) .txt p{color:#fff}
+.price:nth-child(even) li::before{background:#fff}
+.price ul{margin-top:14px}
+.price .btn{margin-top:26px}
+.price:nth-child(odd) .btn{background:var(--red)}.price:nth-child(odd) .btn:hover{background:var(--deep-red);color:#fff}
+.sum{margin-top:auto;padding-top:30px}
 .sum b{display:block;font:900 clamp(80px,8vw,112px)/.8 var(--display)}
-.sum span{display:block;font-weight:700;font-size:16px;line-height:1.25;margin-top:12px}
+.sum span{display:block;font-weight:700;font-size:16px;line-height:1.25;margin-top:14px}
 
 /* Отзывы */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,60px);margin-top:48px}
@@ -158,10 +166,10 @@ h1.t{top:88px;font-size:150px;line-height:.8;letter-spacing:-.01em}
 .foot-end{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:44px;padding-top:22px;border-top:1px solid var(--edge);font-size:16px}
 
 /* Согласие на cookie */
-.consent{position:fixed;z-index:15;left:16px;bottom:16px;width:min(440px,calc(100vw - 32px));background:var(--ink);color:#240b0d;padding:20px 22px 22px;box-shadow:0 18px 60px #000}
-.consent p{font-size:16px;line-height:1.45}
-.consent div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.consent .btn{min-height:48px;font-size:17px;background:#240b0d;color:#fff}
+.consent{position:fixed;z-index:15;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));background:var(--ink);color:#240b0d;padding:14px 16px 16px;box-shadow:0 12px 40px #000}
+.consent p{font-size:15px;line-height:1.35}
+.consent div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.consent .btn{min-height:44px;padding:4px 14px;font-size:16px;background:#240b0d;color:#fff}
 .consent .btn:hover{background:var(--deep-red)}
 .consent :focus-visible{outline-color:#240b0d;box-shadow:none}
 
@@ -187,8 +195,6 @@ h1.t{top:88px;font-size:150px;line-height:.8;letter-spacing:-.01em}
  .menu.open{display:flex}
  .menu a{font:900 38px/1 var(--display);padding:12px 0}
  .menu .m-only{display:flex;font:700 18px/1.2 'Sofia Sans',sans-serif;padding:16px;margin-top:12px}
- .price{grid-template-columns:minmax(0,1fr) auto;gap:14px 28px}
- .price .txt{grid-column:1/-1;grid-row:2}.price .btn{grid-column:1/-1}
 }
 @media(max-width:1279px){
  .hero{height:auto;padding-bottom:44px}
@@ -203,6 +209,11 @@ h1.t{top:88px;font-size:150px;line-height:.8;letter-spacing:-.01em}
  .rope.front{display:block;position:absolute;z-index:4;left:0;top:min(81vw,590px);height:64px;margin:0}
  .facts{grid-template-columns:1fr 1fr;justify-content:stretch}
  .quotes{grid-template-columns:1fr;gap:40px}.quotes blockquote{max-width:38em}
+}
+@media(max-width:1023px){
+ .plans{grid-template-columns:1fr}
+ .price{padding:28px 24px 24px}.price .ico{width:56px;height:56px;margin-bottom:16px}.price .hit{top:28px;right:24px}
+ .sum{padding-top:24px}
 }
 @media(max-width:820px){
  .top{padding-block:12px;gap:10px}
